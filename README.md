@@ -10,12 +10,12 @@ A Rubik's Cube solver for make.fun's "Build the best Rubik's Cube solver, 6 Dece
 
 `main.ts` is a single self-contained program (Node 22, no dependencies, no network). It reads each scrambled cube from `/input/<id>/cube.txt` (54-letter Kociemba facelet string) and writes a solving move sequence to `/output/<id>/solution.txt`.
 
-The solver is an original implementation of Kociemba's two-phase algorithm, written from scratch for this entry: cubie model with flip/twist/slice coordinates in phase 1 and corner/edge permutation coordinates in phase 2, pruning tables generated at runtime by BFS, and iterative-deepening IDA* search that first secures a valid solution and then shortens it. All search budgets are node counts, never wall-clock time, so two runs write byte-identical output.
+The solver is an original implementation of Kociemba's two-phase algorithm, written from scratch for this entry: cubie model with flip/twist/slice coordinates in phase 1 and corner/edge permutation coordinates in phase 2, symmetry-compressed pruning tables generated at runtime by BFS (16 subgroup-preserving symmetries, 96 oriented roots), an incumbent-seeded beam search over prepended moves with short-circuit pruning, and optimal phase-2 suffixes. All search budgets are node counts, never wall-clock time, so two runs write byte-identical output.
 
 ## Practice-set result
 
-- Official scorer on the kit practice set: **722,802** (house baseline two-phase 1.0.0: 585,405, mean 21.5 moves)
-- Mean solution length: **18.7 moves** · all 10 cubes solved · runtime **38–40 s single-CPU** · peak RSS **~290 MiB** (limits: 60 s, 512 MiB) · two runs byte-identical
+- Official scorer on the kit practice set: **806,875** (house baseline two-phase 1.0.0: 585,405, mean 21.5 moves)
+- Mean solution length: **17.3 moves** · all 10 cubes solved · runtime **~37–42 s single-CPU** · peak RSS **~357–393 MiB** (limits: 60 s, 512 MiB) · two runs byte-identical · verified on Node 22.23.5 (41.69 s) and Node 24.22.1
 
 ## Run it
 
